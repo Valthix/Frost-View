@@ -33,8 +33,11 @@ import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.DialogProperties
+import com.nuvio.app.core.ui.liquidglass.LiquidGlassSurface
 
 enum class DialogButtonStyle {
     Primary,
@@ -54,14 +57,15 @@ fun DialogSurface(
 ) {
     val tokens = MaterialTheme.nuvio
     BasicAlertDialog(onDismissRequest = onDismissRequest, properties = properties) {
-        Surface(
+        LiquidGlassSurface(
             modifier = modifier
                 .fillMaxWidth()
                 .widthIn(max = tokens.components.dialogMaxWidth),
             shape = tokens.shapes.dialog,
-            color = tokens.colors.surfaceDialog,
-            contentColor = tokens.colors.textPrimary,
-            border = BorderStroke(tokens.borders.thin, SurfaceEdge),
+            tint = Color(0xFF9DD6FF),
+            tintAlpha = 0.12f,
+            blurRadius = 30.dp,
+            elevation = 22.dp,
         ) {
             Column(
                 modifier = Modifier.padding(tokens.spacing.dialogPadding),
