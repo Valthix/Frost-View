@@ -56,6 +56,8 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import com.nuvio.app.core.ui.focusedAlignment
+import com.nuvio.app.core.ui.liquidglass.LiquidGlassSurface
+import com.nuvio.app.core.ui.jelly.jellyClickable
 import com.nuvio.app.core.ui.rememberBackdropFocusState
 import com.nuvio.app.core.ui.revealAlpha
 import com.nuvio.app.core.ui.heroStretchHeight
@@ -325,19 +327,21 @@ fun HomeHeroSection(
 
                     if (!layout.isTablet) {
                         Spacer(modifier = Modifier.height(14.dp))
-                        Surface(
-                            modifier = Modifier
-                                .clickable(enabled = onItemClick != null) {
-                                    onItemClick?.invoke(currentItem)
-                                },
-                            color = MaterialTheme.colorScheme.onBackground,
-                            contentColor = MaterialTheme.colorScheme.background,
+                        LiquidGlassSurface(
+                            modifier = Modifier.jellyClickable(enabled = onItemClick != null) {
+                                onItemClick?.invoke(currentItem)
+                            },
                             shape = RoundedCornerShape(40.dp),
+                            tint = Color(0xFF9DD6FF),
+                            tintAlpha = 0.16f,
+                            blurRadius = 24.dp,
+                            elevation = 14.dp,
                         ) {
                             Text(
                                 text = stringResource(Res.string.home_view_details),
                                 modifier = Modifier.padding(horizontal = 28.dp, vertical = 12.dp),
                                 style = MaterialTheme.typography.titleMedium,
+                                color = Color.White,
                                 fontWeight = FontWeight.Bold,
                             )
                         }
