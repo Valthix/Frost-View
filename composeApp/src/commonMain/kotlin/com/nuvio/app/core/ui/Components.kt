@@ -73,6 +73,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import com.nuvio.app.navigation.LocalNativeNavigationBarHidden
 import com.nuvio.app.navigation.LocalUseNativeNavigation
+import com.nuvio.app.core.ui.liquidglass.LiquidGlassSurface
 
 @Composable
 fun NuvioScreen(
@@ -118,12 +119,13 @@ fun NuvioSurfaceCard(
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val tokens = MaterialTheme.nuvio
-    Surface(
+    LiquidGlassSurface(
         modifier = modifier.fillMaxWidth(),
-        color = tokens.colors.surface,
         shape = tokens.shapes.card,
-        tonalElevation = tonalElevation.dp,
-        shadowElevation = tokens.elevation.flat,
+        tint = Color(0xFF9DD6FF),
+        tintAlpha = if (tonalElevation > 0) 0.13f else 0.075f,
+        blurRadius = 26.dp,
+        elevation = if (tonalElevation > 0) 18.dp else 12.dp,
     ) {
         Column(
             modifier = Modifier.padding(tokens.spacing.cardPadding),
