@@ -55,6 +55,8 @@ import com.nuvio.app.core.ui.NuvioBackButton
 import com.nuvio.app.core.ui.NuvioSectionLabel
 import com.nuvio.app.core.ui.nuvio
 import com.nuvio.app.core.ui.nuvioConsumePointerEvents
+import com.nuvio.app.core.ui.liquidglass.LiquidGlassSurface
+import com.nuvio.app.core.ui.jelly.jellyClickable
 import com.nuvio.app.features.home.HomeCatalogSettingsItem
 import nuvio.composeapp.generated.resources.Res
 import nuvio.composeapp.generated.resources.settings_homescreen_collection_with_addon
@@ -76,14 +78,13 @@ private fun SettingsCard(
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val tokens = MaterialTheme.nuvio
-    Surface(
+    LiquidGlassSurface(
         modifier = modifier.fillMaxWidth(),
-        color = tokens.colors.surface,
         shape = tokens.shapes.card,
-        border = BorderStroke(
-            tokens.borders.hairline,
-            tokens.colors.borderSubtle,
-        ),
+        tint = Color(0xFF9DD6FF),
+        tintAlpha = if (isTablet) 0.085f else 0.10f,
+        blurRadius = 24.dp,
+        elevation = 14.dp,
     ) {
         Column(content = content)
     }
@@ -251,7 +252,7 @@ internal fun SettingsNavigationRow(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clickable(enabled = enabled, onClick = onClick)
+            .jellyClickable(enabled = enabled, onClick = onClick)
             .padding(horizontal = horizontalPadding, vertical = verticalPadding)
             .alpha(if (enabled) NuvioTokens.Opacity.visible else tokens.opacity.medium),
         horizontalArrangement = Arrangement.Start,
