@@ -2,6 +2,8 @@ package com.nuvio.app.core.ui
 
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -33,6 +35,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
 import androidx.compose.ui.input.nestedscroll.NestedScrollSource
 import androidx.compose.ui.semantics.Role
@@ -41,6 +44,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.hazeEffect
+import com.nuvio.app.core.ui.liquidglass.LiquidGlassSurface
 import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.painterResource
 
@@ -140,22 +144,17 @@ fun NuvioNavigationBar(
         contentAlignment = Alignment.BottomCenter,
     ) {
         // The floating pill
-        val pillModifier = Modifier
-            .padding(horizontal = horizontalPadding)
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(NuvioTokens.Radius.full))
-            .then(
-                if (hazeState != null) {
-                    Modifier.hazeEffect(state = hazeState) {
-                        blurRadius = 24.dp
-                    }
-                } else {
-                    Modifier
-                },
-            )
-            .background(Color(0xFF1C1C1E).copy(alpha = if (hazeState != null) 0.55f else 0.82f))
-
-        Box(modifier = pillModifier) {
+        LiquidGlassSurface(
+            modifier = Modifier
+                .padding(horizontal = horizontalPadding)
+                .fillMaxWidth(),
+            hazeState = hazeState,
+            shape = RoundedCornerShape(NuvioTokens.Radius.full),
+            tint = Color(0xFF9DD6FF),
+            tintAlpha = 0.09f,
+            blurRadius = 30.dp,
+            elevation = 20.dp,
+        ) {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -234,6 +233,7 @@ private class NuvioNavigationBarScopeImpl(
         val selectedBgColor by animateColorAsState(
             targetValue = if (selected) tokens.colors.accent.copy(alpha = NuvioTokens.Opacity.selected)
             else Color.Transparent,
+            animationSpec = spring(dampingRatio = 0.62f, stiffness = Spring.StiffnessMediumLow),
             label = "nav_bg_color",
         )
 
@@ -283,6 +283,7 @@ private class NuvioNavigationBarScopeImpl(
         val selectedBgColor by animateColorAsState(
             targetValue = if (selected) tokens.colors.accent.copy(alpha = NuvioTokens.Opacity.selected)
             else Color.Transparent,
+            animationSpec = spring(dampingRatio = 0.62f, stiffness = Spring.StiffnessMediumLow),
             label = "nav_bg_color",
         )
 
