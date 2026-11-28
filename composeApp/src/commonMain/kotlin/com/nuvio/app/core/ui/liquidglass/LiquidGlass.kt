@@ -32,8 +32,8 @@ fun LiquidGlassSurface(
     shape: Shape = RoundedCornerShape(28.dp),
     tint: Color = Color(0xFFB9DFFF),
     tintAlpha: Float = 0.075f,
-    blurRadius: Dp = 28.dp,
-    elevation: Dp = 16.dp,
+    blurRadius: Dp = 18.dp,
+    elevation: Dp = 10.dp,
     content: @Composable BoxScope.() -> Unit,
 ) {
     Box(
@@ -45,7 +45,7 @@ fun LiquidGlassSurface(
                     this.blurRadius = blurRadius
                     backgroundColor = Color(0xFF101923)
                     tints = listOf(HazeTint(tint.copy(alpha = tintAlpha)))
-                    noiseFactor = 0.035f
+                    noiseFactor = 0f
                 } else Modifier
             )
             .background(
