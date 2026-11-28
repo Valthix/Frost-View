@@ -74,6 +74,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import com.nuvio.app.navigation.LocalNativeNavigationBarHidden
 import com.nuvio.app.navigation.LocalUseNativeNavigation
 import com.nuvio.app.core.ui.liquidglass.LiquidGlassSurface
+import com.nuvio.app.core.ui.jelly.jellyClickable
 
 @Composable
 fun NuvioScreen(
@@ -238,7 +239,7 @@ fun NuvioActionLabel(
         text = text,
         modifier = modifier.then(
             if (onClick != null) {
-                Modifier.clickable(onClick = onClick)
+                Modifier.jellyClickable(onClick = onClick)
             } else {
                 Modifier
             }
@@ -257,19 +258,23 @@ fun NuvioIconActionButton(
     onClick: () -> Unit = {},
 ) {
     val tokens = MaterialTheme.nuvio
-    IconButton(
+    LiquidGlassSurface(
         modifier = modifier
-            .background(
-                color = tokens.colors.background.copy(alpha = 0.001f),
-                shape = tokens.shapes.avatar,
-            ),
-        onClick = onClick,
+            .size(44.dp)
+            .jellyClickable(onClick = onClick),
+        shape = tokens.shapes.avatar,
+        tint = Color(0xFF9DD6FF),
+        tintAlpha = 0.09f,
+        blurRadius = 20.dp,
+        elevation = 7.dp,
     ) {
-        Icon(
-            imageVector = icon,
-            contentDescription = contentDescription,
-            tint = tint,
-        )
+        Box(contentAlignment = Alignment.Center) {
+            Icon(
+                imageVector = icon,
+                contentDescription = contentDescription,
+                tint = tint,
+            )
+        }
     }
 }
 
@@ -286,20 +291,24 @@ fun NuvioBackButton(
 ) {
     if (LocalUseNativeNavigation.current && !LocalNativeNavigationBarHidden.current) return
 
-    Box(
+    LiquidGlassSurface(
         modifier = modifier
             .size(buttonSize)
-            .clip(shape)
-            .background(containerColor)
-            .clickable(onClick = onClick),
-        contentAlignment = Alignment.Center,
+            .jellyClickable(onClick = onClick),
+        shape = shape,
+        tint = Color(0xFF9DD6FF),
+        tintAlpha = 0.10f,
+        blurRadius = 22.dp,
+        elevation = 8.dp,
     ) {
-        Icon(
-            imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
-            contentDescription = contentDescription,
-            tint = contentColor,
-            modifier = Modifier.size(iconSize),
-        )
+        Box(contentAlignment = Alignment.Center) {
+            Icon(
+                imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
+                contentDescription = contentDescription,
+                tint = contentColor,
+                modifier = Modifier.size(iconSize),
+            )
+        }
     }
 }
 
@@ -311,30 +320,33 @@ fun NuvioPrimaryButton(
     onClick: () -> Unit = {},
 ) {
     val tokens = MaterialTheme.nuvio
-    Button(
-        onClick = onClick,
+    LiquidGlassSurface(
         modifier = modifier
             .fillMaxWidth()
-            .height(NuvioTokens.Space.s48 + NuvioTokens.Space.s4),
-        enabled = enabled,
+            .height(NuvioTokens.Space.s48 + NuvioTokens.Space.s4)
+            .jellyClickable(enabled = enabled, pressedScale = 0.955f, onClick = onClick),
         shape = tokens.shapes.button,
-        colors = ButtonDefaults.buttonColors(
-            containerColor = tokens.colors.accent,
-            contentColor = tokens.colors.onAccent,
-            disabledContainerColor = tokens.colors.accent.copy(alpha = tokens.opacity.disabled),
-            disabledContentColor = tokens.colors.onAccent.copy(alpha = tokens.opacity.disabled),
-        ),
+        tint = Color(0xFF9DD6FF),
+        tintAlpha = if (enabled) 0.19f else 0.055f,
+        blurRadius = 24.dp,
+        elevation = 12.dp,
     ) {
-        AnimatedContent(
-            targetState = text,
-            transitionSpec = { fadeIn() togetherWith fadeOut() },
-            label = "buttonText",
-        ) { animatedText ->
-            Text(
-                text = animatedText,
-                style = MaterialTheme.typography.titleMedium,
-                textAlign = TextAlign.Center,
-            )
+        Box(
+            modifier = Modifier.fillMaxSize(),
+            contentAlignment = Alignment.Center,
+        ) {
+            AnimatedContent(
+                targetState = text,
+                transitionSpec = { fadeIn() togetherWith fadeOut() },
+                label = "buttonText",
+            ) { animatedText ->
+                Text(
+                    text = animatedText,
+                    style = MaterialTheme.typography.titleMedium,
+                    color = if (enabled) tokens.colors.textPrimary else tokens.colors.textDisabled,
+                    textAlign = TextAlign.Center,
+                )
+            }
         }
     }
 }
