@@ -155,9 +155,9 @@ fun NuvioNavigationBar(
             hazeState = hazeState,
             shape = RoundedCornerShape(NuvioTokens.Radius.full),
             tint = Color(0xFF9DD6FF),
-            tintAlpha = 0.09f,
-            blurRadius = 30.dp,
-            elevation = 20.dp,
+            tintAlpha = 0.12f,
+            blurRadius = 16.dp,
+            elevation = 10.dp,
         ) {
             Row(
                 modifier = Modifier
@@ -186,10 +186,10 @@ private fun Modifier.jellySelectable(
     val interactionSource = remember { MutableInteractionSource() }
     val pressed by interactionSource.collectIsPressedAsState()
     val scale by animateFloatAsState(
-        targetValue = if (pressed) 0.94f else 1f,
+        targetValue = when { pressed -> 1.075f; selected -> 1.025f; else -> 1f },
         animationSpec = spring(
-            dampingRatio = 0.46f,
-            stiffness = Spring.StiffnessMediumLow,
+            dampingRatio = 0.58f,
+            stiffness = Spring.StiffnessMedium,
             visibilityThreshold = 0.001f,
         ),
         label = "frost_nav_jelly_press",
@@ -263,7 +263,7 @@ private class NuvioNavigationBarScopeImpl(
         )
         // Selected item gets a pill-shaped highlight using accent at low opacity
         val selectedBgColor by animateColorAsState(
-            targetValue = if (selected) tokens.colors.accent.copy(alpha = NuvioTokens.Opacity.selected)
+            targetValue = if (selected) Color(0xFF9DD6FF).copy(alpha = 0.19f)
             else Color.Transparent,
             animationSpec = spring(dampingRatio = 0.62f, stiffness = Spring.StiffnessMediumLow),
             label = "nav_bg_color",
@@ -274,7 +274,7 @@ private class NuvioNavigationBarScopeImpl(
                 modifier = modifier
                     .weight(1f)
                     .clip(RoundedCornerShape(NuvioTokens.Radius.full))
-                    .background(selectedBgColor)
+                    .background(selectedBgColor, RoundedCornerShape(NuvioTokens.Radius.full))
                     .jellySelectable(selected = selected, onClick = onClick)
                     .padding(vertical = itemVerticalPadding),
                 horizontalAlignment = Alignment.CenterHorizontally,
