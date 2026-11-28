@@ -367,7 +367,7 @@ private class NuvioNavigationBarScopeImpl(
                 modifier = modifier
                     .weight(1f)
                     .clip(RoundedCornerShape(NuvioTokens.Radius.full))
-                    .background(selectedBgColor)
+                    .frostNavLens(lensProgress)
                     .jellySelectable(selected = selected, onClick = onClick)
                     .padding(vertical = itemVerticalPadding),
                 horizontalAlignment = Alignment.CenterHorizontally,
