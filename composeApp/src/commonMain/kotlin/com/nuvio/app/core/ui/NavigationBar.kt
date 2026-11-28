@@ -36,8 +36,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
@@ -179,6 +184,21 @@ fun NuvioNavigationBar(
     }
 }
 
+/** Lightweight icy lens with a specular highlight and glass rim; avoids extra blur passes. */
+private fun Modifier.frostNavLens(progress: Float): Modifier = drawWithCache {
+    val fill = Brush.linearGradient(listOf(Color.White.copy(alpha = 0.15f * progress), Color(0xFF79C9FF).copy(alpha = 0.17f * progress), Color(0xFF0A1B2B).copy(alpha = 0.25f * progress)))
+    val rim = Brush.verticalGradient(listOf(Color.White.copy(alpha = 0.48f * progress), Color(0xFF9DDCFF).copy(alpha = 0.20f * progress), Color.White.copy(alpha = 0.035f * progress)))
+    val sheen = Brush.verticalGradient(colors = listOf(Color.White.copy(alpha = 0.16f * progress), Color.Transparent), startY = 0f, endY = size.height * 0.62f)
+    val radius = CornerRadius(size.height * 0.5f)
+    onDrawBehind {
+        if (progress > 0.001f) {
+            drawRoundRect(brush = fill, cornerRadius = radius)
+            drawRoundRect(brush = sheen, size = Size(size.width, size.height * 0.62f), cornerRadius = radius)
+            drawRoundRect(brush = rim, cornerRadius = radius, style = Stroke(width = 0.85.dp.toPx()))
+        }
+    }
+}
+
 private fun Modifier.jellySelectable(
     selected: Boolean,
     onClick: () -> Unit,
@@ -262,19 +282,14 @@ private class NuvioNavigationBarScopeImpl(
             label = "nav_icon_color",
         )
         // Selected item gets a pill-shaped highlight using accent at low opacity
-        val selectedBgColor by animateColorAsState(
-            targetValue = if (selected) Color(0xFF9DD6FF).copy(alpha = 0.19f)
-            else Color.Transparent,
-            animationSpec = spring(dampingRatio = 0.62f, stiffness = Spring.StiffnessMediumLow),
-            label = "nav_bg_color",
-        )
+        val lensProgress by animateFloatAsState(targetValue = if (selected) 1f else 0f, animationSpec = spring(dampingRatio = 0.58f, stiffness = Spring.StiffnessMediumLow), label = "nav_lens_progress")
 
         with(rowScope) {
             Column(
                 modifier = modifier
                     .weight(1f)
                     .clip(RoundedCornerShape(NuvioTokens.Radius.full))
-                    .background(selectedBgColor, RoundedCornerShape(NuvioTokens.Radius.full))
+                    .frostNavLens(lensProgress)
                     .jellySelectable(selected = selected, onClick = onClick)
                     .padding(vertical = itemVerticalPadding),
                 horizontalAlignment = Alignment.CenterHorizontally,
@@ -307,19 +322,14 @@ private class NuvioNavigationBarScopeImpl(
             targetValue = if (selected) tokens.colors.accent else tokens.colors.textMuted,
             label = "nav_icon_color",
         )
-        val selectedBgColor by animateColorAsState(
-            targetValue = if (selected) tokens.colors.accent.copy(alpha = NuvioTokens.Opacity.selected)
-            else Color.Transparent,
-            animationSpec = spring(dampingRatio = 0.62f, stiffness = Spring.StiffnessMediumLow),
-            label = "nav_bg_color",
-        )
+        val lensProgress by animateFloatAsState(targetValue = if (selected) 1f else 0f, animationSpec = spring(dampingRatio = 0.58f, stiffness = Spring.StiffnessMediumLow), label = "nav_lens_progress")
 
         with(rowScope) {
             Column(
                 modifier = modifier
                     .weight(1f)
                     .clip(RoundedCornerShape(NuvioTokens.Radius.full))
-                    .background(selectedBgColor)
+                    .frostNavLens(lensProgress)
                     .jellySelectable(selected = selected, onClick = onClick)
                     .padding(vertical = itemVerticalPadding),
                 horizontalAlignment = Alignment.CenterHorizontally,
@@ -346,11 +356,7 @@ private class NuvioNavigationBarScopeImpl(
         content: @Composable () -> Unit,
     ) {
         val tokens = MaterialTheme.nuvio
-        val selectedBgColor by animateColorAsState(
-            targetValue = if (selected) tokens.colors.accent.copy(alpha = NuvioTokens.Opacity.selected)
-            else Color.Transparent,
-            label = "nav_bg_color",
-        )
+        val lensProgress by animateFloatAsState(targetValue = if (selected) 1f else 0f, animationSpec = spring(dampingRatio = 0.58f, stiffness = Spring.StiffnessMediumLow), label = "nav_lens_progress")
         val iconColor by animateColorAsState(
             targetValue = if (selected) tokens.colors.accent else tokens.colors.textMuted,
             label = "nav_icon_color",
