@@ -46,6 +46,7 @@ import androidx.compose.ui.unit.dp
 import com.nuvio.app.core.ui.AppIconResource
 import com.nuvio.app.core.ui.appIconPainter
 import com.nuvio.app.core.ui.backdropControlColor
+import com.nuvio.app.core.ui.liquidglass.LiquidGlassSurface
 import nuvio.composeapp.generated.resources.Res
 import nuvio.composeapp.generated.resources.action_play
 import nuvio.composeapp.generated.resources.details_actions_menu_label
@@ -105,13 +106,15 @@ fun DetailActionButtons(
             horizontalArrangement = Arrangement.Start,
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Surface(
+            LiquidGlassSurface(
                 modifier = Modifier
                     .weight(1f)
                     .height(buttonHeight),
                 shape = playShape,
-                color = if (playEnabled) MaterialTheme.colorScheme.onBackground else MaterialTheme.colorScheme.surfaceVariant,
-                contentColor = if (playEnabled) MaterialTheme.colorScheme.background else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f),
+                tint = if (playEnabled) Color(0xFF9DD6FF) else Color(0xFF718096),
+                tintAlpha = if (playEnabled) 0.20f else 0.07f,
+                blurRadius = 24.dp,
+                elevation = 16.dp,
             ) {
                 Row(
                     modifier = Modifier
@@ -132,10 +135,12 @@ fun DetailActionButtons(
                         painter = playPainter,
                         contentDescription = null,
                         modifier = Modifier.size(if (isTablet) 20.dp else 18.dp),
+                        tint = if (playEnabled) Color.White else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f),
                     )
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(
                         text = playLabel,
+                        color = if (playEnabled) Color.White else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f),
                         style = if (isTablet) {
                             MaterialTheme.typography.titleMedium
                         } else {
