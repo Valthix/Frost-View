@@ -23,9 +23,11 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.RectangleShape
+import androidx.compose.ui.unit.dp
 import com.nuvio.app.core.ui.liquidglass.LiquidGlassSurface
 import com.nuvio.app.core.ui.jelly.jellyClickable
 import androidx.compose.ui.graphics.vector.ImageVector
