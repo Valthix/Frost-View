@@ -107,18 +107,18 @@ internal fun Modifier.posterCardClickable(
                 val pressProgress by animateFloatAsState(
                     targetValue = if (pressed) 1f else 0f,
                     animationSpec = spring(
-                        dampingRatio = 0.56f,
+                        dampingRatio = 0.64f,
                         stiffness = Spring.StiffnessMediumLow,
                         visibilityThreshold = 0.001f,
                     ),
                     label = "frost_poster_elastic_press",
                 )
                 graphicsLayer {
-                    val scale = 1f - 0.035f * pressProgress
+                    val scale = 1f - 0.03f * pressProgress
                     scaleX = scale
                     scaleY = scale
-                    translationY = -2.5.dp.toPx() * pressProgress
-                    shadowElevation = 7.dp.toPx() * pressProgress
+                    translationY = -1.75.dp.toPx() * pressProgress
+                    shadowElevation = 5.dp.toPx() * pressProgress
                 }.combinedClickable(
                     interactionSource = interactionSource,
                     indication = if (onPosterClickAnchor == null) LocalIndication.current else null,
