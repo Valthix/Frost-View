@@ -11,6 +11,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.dp
 
 /**
  * Clickable interaction with a damped, elastic compression and settle.
@@ -23,18 +25,23 @@ fun Modifier.jellyClickable(
 ): Modifier = composed {
     val interactionSource = remember { MutableInteractionSource() }
     val isPressed by interactionSource.collectIsPressedAsState()
-    val scale by animateFloatAsState(
-        targetValue = if (enabled && isPressed) pressedScale else 1f,
+    val pressProgress by animateFloatAsState(
+        targetValue = if (enabled && isPressed) 1f else 0f,
         animationSpec = spring(
-            dampingRatio = 0.48f,
+            dampingRatio = 0.58f,
             stiffness = Spring.StiffnessMediumLow,
             visibilityThreshold = 0.001f,
         ),
         label = "frost_jelly_press",
     )
+    val density = LocalDensity.current
     this.graphicsLayer {
+        val scale = 1f - (1f - pressedScale) * pressProgress
         scaleX = scale
         scaleY = scale
+        translationY = -1.5.dp.toPx() * pressProgress
+        shadowElevation = 5.dp.toPx() * pressProgress
+        cameraDistance = 24f * density.density
     }.clickable(
         enabled = enabled,
         interactionSource = interactionSource,
