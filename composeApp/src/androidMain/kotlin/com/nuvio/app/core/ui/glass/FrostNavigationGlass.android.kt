@@ -2,7 +2,7 @@ package com.nuvio.app.core.ui.glass
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
-import androidx.compose.foundation.layout.matchParentSize
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import dev.chrisbanes.haze.HazeState
@@ -16,7 +16,7 @@ actual fun FrostNavigationGlass(
     Box(modifier) {
         GlassBarSurface(
             hazeState = hazeState,
-            modifier = Modifier.matchParentSize(),
+            modifier = Modifier.fillMaxSize(),
             glowStrength = 1.15f,
         )
         content()
