@@ -7,13 +7,6 @@ uniform float density;
 uniform float outset;
 uniform float glowStrength;
 
-half3 sampleLight(float2 position, float2 tangent) {
-    float2 spread = tangent * density * 10.0;
-    return backdrop.eval(position).rgb * 0.5
-        + backdrop.eval(position - spread).rgb * 0.25
-        + backdrop.eval(position + spread).rgb * 0.25;
-}
-
 half4 main(float2 position) {
     float2 halfSize = resolution * 0.5 - outset;
     float radius = halfSize.y;
@@ -35,10 +28,12 @@ half4 main(float2 position) {
     float upperLight = 0.18 + 0.82 * pow(max(-normal.y, 0.0), 0.65);
     float bend = pow(rim, 0.18);
 
-    half3 redLight = sampleLight(position - normal * density * 16.0 * bend, tangent);
-    half3 greenLight = sampleLight(position - normal * density * 62.0 * bend, tangent);
-    half3 blueLight = sampleLight(position - normal * density * 57.0 * bend, tangent);
-    half3 refracted = half3(redLight.r, greenLight.g, blueLight.b);
+    // Three channel-separated backdrop taps create chromatic edge dispersion
+    // without the nine texture reads of the earlier multi-tap implementation.
+    half red = backdrop.eval(position - normal * density * 16.0 * bend + tangent * density * 2.0).r;
+    half green = backdrop.eval(position - normal * density * 62.0 * bend).g;
+    half blue = backdrop.eval(position - normal * density * 57.0 * bend - tangent * density * 2.0).b;
+    half3 refracted = half3(red, green, blue);
     half luminance = dot(refracted, half3(0.2126, 0.7152, 0.0722));
     refracted = clamp(mix(half3(luminance), refracted, 1.25), 0.0, 1.0);
 
