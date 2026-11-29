@@ -63,7 +63,7 @@ private fun RefractedGlassBar(hazeState: HazeState, modifier: Modifier, glowStre
     Box(
         modifier
             .layout { measurable, constraints ->
-                val outset = 24.dp.roundToPx()
+                val outset = 14.dp.roundToPx()
                 val placeable = measurable.measure(constraints.offset(outset * 2, outset * 2))
                 layout(placeable.width - outset * 2, placeable.height - outset * 2) {
                     placeable.place(-outset, -outset)
@@ -72,7 +72,7 @@ private fun RefractedGlassBar(hazeState: HazeState, modifier: Modifier, glowStre
             .graphicsLayer {
                 shader.setFloatUniform("resolution", size.width, size.height)
                 shader.setFloatUniform("density", density)
-                shader.setFloatUniform("outset", 24.dp.roundToPx().toFloat())
+                shader.setFloatUniform("outset", 14.dp.roundToPx().toFloat())
                 shader.setFloatUniform("glowStrength", glowStrength)
                 renderEffect = RenderEffect.createRuntimeShaderEffect(shader, "backdrop").asComposeRenderEffect()
             }
@@ -81,7 +81,7 @@ private fun RefractedGlassBar(hazeState: HazeState, modifier: Modifier, glowStre
 }
 
 private fun Modifier.barBackdrop(hazeState: HazeState): Modifier = hazeEffect(state = hazeState) {
-    blurRadius = 24.dp
+    blurRadius = 14.dp
     backgroundColor = GlassSurfaceColor
     tints = listOf(HazeTint(Color.Transparent))
     noiseFactor = 0f
