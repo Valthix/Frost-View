@@ -360,7 +360,7 @@ fun HomeHeroSection(
                                     ?.visibility ?: 0f
                                 Box(
                                     modifier = Modifier
-                                        .clickable {
+                                        .jellyClickable {
                                             coroutineScope.launch {
                                                 pagerState.animateScrollToPage(
                                                     heroPageForItem(pagerState.currentPage, index, items.size),
@@ -454,7 +454,7 @@ private fun HeroContentBlock(
                 modifier = Modifier
                     .fillMaxWidth(layout.logoWidthFraction)
                     .aspectRatio(2.6f)
-                    .clickable(enabled = onItemClick != null) {
+                    .jellyClickable(enabled = onItemClick != null) {
                         onItemClick?.invoke(item)
                     },
                 alignment = if (layout.isTablet) Alignment.CenterStart else Alignment.Center,
