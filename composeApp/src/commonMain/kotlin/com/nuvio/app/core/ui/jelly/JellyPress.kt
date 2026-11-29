@@ -62,7 +62,7 @@ fun Modifier.jellyClickable(
 @OptIn(ExperimentalFoundationApi::class)
 fun Modifier.jellyCombinedClickable(
     enabled: Boolean = true,
-    pressedScale: Float = 0.955f,
+    pressedScale: Float = 0.965f,
     onClick: () -> Unit,
     onLongClick: (() -> Unit)? = null,
 ): Modifier = composed {
@@ -71,7 +71,7 @@ fun Modifier.jellyCombinedClickable(
     val pressProgress by animateFloatAsState(
         targetValue = if (enabled && isPressed) 1f else 0f,
         animationSpec = spring(
-            dampingRatio = 0.46f,
+            dampingRatio = 0.62f,
             stiffness = Spring.StiffnessMedium,
             visibilityThreshold = 0.001f,
         ),
@@ -82,8 +82,8 @@ fun Modifier.jellyCombinedClickable(
         val scale = 1f - (1f - pressedScale) * pressProgress
         scaleX = scale
         scaleY = scale
-        translationY = 1.25.dp.toPx() * pressProgress
-        shadowElevation = 4.dp.toPx() * pressProgress
+        translationY = 1.dp.toPx() * pressProgress
+        shadowElevation = 3.dp.toPx() * pressProgress
         cameraDistance = 28f * density.density
     }.combinedClickable(
         enabled = enabled,
