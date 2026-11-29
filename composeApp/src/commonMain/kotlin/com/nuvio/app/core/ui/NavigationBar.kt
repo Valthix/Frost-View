@@ -158,7 +158,6 @@ fun NuvioNavigationBar(
                 .padding(horizontal = horizontalPadding)
                 .fillMaxWidth(),
             hazeState = hazeState,
-            shape = RoundedCornerShape(NuvioTokens.Radius.full),
         ) {
             Row(
                 modifier = Modifier
