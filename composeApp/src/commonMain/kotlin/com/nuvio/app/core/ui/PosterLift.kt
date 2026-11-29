@@ -9,7 +9,6 @@ import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.RememberObserver
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -122,28 +121,30 @@ internal fun Modifier.posterCardClickable(
                     shadowElevation = 7.dp.toPx() * pressProgress
                 }.combinedClickable(
                     interactionSource = interactionSource,
-            indication = if (onPosterClickAnchor == null) LocalIndication.current else null,
-            onClick = {
-                if (onClick != null) {
-                    source.bounds?.let { bounds ->
-                        onPosterClickAnchor?.invoke(
-                            PosterZoomAnchor(bounds, zoomImageUrl, zoomCornerRadius).also { it.source = source },
-                        )
-                    }
-                    onClick()
-                }
-            },
-            onLongClick = onLongClick?.let { longClick ->
-                {
-                    source.bounds?.let { cardBounds ->
-                        PosterZoomAnchorHolder.stash(
-                            PosterZoomAnchor(cardBounds, zoomImageUrl, zoomCornerRadius).also {
-                                it.source = source
-                            },
-                        )
-                    }
-                    longClick()
-                }
+                    indication = if (onPosterClickAnchor == null) LocalIndication.current else null,
+                    onClick = {
+                        if (onClick != null) {
+                            source.bounds?.let { bounds ->
+                                onPosterClickAnchor?.invoke(
+                                    PosterZoomAnchor(bounds, zoomImageUrl, zoomCornerRadius).also { it.source = source },
+                                )
+                            }
+                            onClick()
+                        }
+                    },
+                    onLongClick = onLongClick?.let { longClick ->
+                        {
+                            source.bounds?.let { cardBounds ->
+                                PosterZoomAnchorHolder.stash(
+                                    PosterZoomAnchor(cardBounds, zoomImageUrl, zoomCornerRadius).also {
+                                        it.source = source
+                                    },
+                                )
+                            }
+                            longClick()
+                        }
+                    },
+                )
             },
         )
 }
