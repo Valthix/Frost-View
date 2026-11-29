@@ -15,12 +15,15 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
 
 /**
- * Clickable interaction with a damped, elastic compression and settle.
- * Use instead of clickable on buttons, chips and other custom interactive surfaces.
+ * Shared Frost View touch response.
+ *
+ * The press phase is deliberately quick and controlled; the release uses a
+ * lower-damped spring so the surface settles with a small, consistent rebound.
+ * Keep this on interactive surfaces, not on whole scrolling containers.
  */
 fun Modifier.jellyClickable(
     enabled: Boolean = true,
-    pressedScale: Float = 0.965f,
+    pressedScale: Float = 0.955f,
     onClick: () -> Unit,
 ): Modifier = composed {
     val interactionSource = remember { MutableInteractionSource() }
@@ -28,8 +31,8 @@ fun Modifier.jellyClickable(
     val pressProgress by animateFloatAsState(
         targetValue = if (enabled && isPressed) 1f else 0f,
         animationSpec = spring(
-            dampingRatio = 0.58f,
-            stiffness = Spring.StiffnessMediumLow,
+            dampingRatio = 0.46f,
+            stiffness = Spring.StiffnessMedium,
             visibilityThreshold = 0.001f,
         ),
         label = "frost_jelly_press",
@@ -39,9 +42,9 @@ fun Modifier.jellyClickable(
         val scale = 1f - (1f - pressedScale) * pressProgress
         scaleX = scale
         scaleY = scale
-        translationY = -1.5.dp.toPx() * pressProgress
-        shadowElevation = 5.dp.toPx() * pressProgress
-        cameraDistance = 24f * density.density
+        translationY = 1.25.dp.toPx() * pressProgress
+        shadowElevation = 4.dp.toPx() * pressProgress
+        cameraDistance = 28f * density.density
     }.clickable(
         enabled = enabled,
         interactionSource = interactionSource,
